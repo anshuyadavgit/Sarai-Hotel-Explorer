@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarai — Find your stay across India</title>
+<meta name="description" content="Sarai is a fast, friendly hotel search built on the Hotel Search API — browse, filter and compare stays across Indian cities." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">&#9670;</span>
+      Sarai
+    </a>
+    <p class="tagline">a resting place for your search</p>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">500 stays &middot; 11 cities &middot; live search</p>
+    <h1 class="hero-title">Where does<br/> the road stop <em>tonight</em>?</h1>
+    <p class="hero-sub">Sarai (सराय) — an old word for a wayside inn. Search hotels across India by city, price or rating, exactly the way you'd ask a friend.</p>
+
+    <form class="searchbar" id="search-form" role="search">
+      <label class="visually-hidden" for="search-input">Search by hotel name or city</label>
+      <input
+        id="search-input"
+        type="text"
+        name="search"
+        placeholder="Search “Regal Crescent”, “Goa”, “rooftop pool”…"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-primary">
+        Search
+      </button>
+    </form>
+
+    <div class="city-rail" id="city-rail" aria-label="Quick filter by city">
+      <!-- city chips injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILTER BAR ============ -->
+<section class="filter-bar wrap" aria-label="Refine results">
+  <div class="filter-group">
+    <label for="min-price">Price ₹</label>
+    <div class="range-pair">
+      <input type="number" id="min-price" min="0" step="100" placeholder="Min" />
+      <span class="range-dash">–</span>
+      <input type="number" id="max-price" min="0" step="100" placeholder="Max" />
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label for="min-rating">Rating</label>
+    <div class="range-pair">
+      <select id="min-rating">
+        <option value="">Any</option>
+        <option value="2">2+</option>
+        <option value="2.5">2.5+</option>
+        <option value="3">3+</option>
+        <option value="3.5">3.5+</option>
+        <option value="4">4+</option>
+        <option value="4.5">4.5+</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label for="sort-select">Sort by</label>
+    <select id="sort-select">
+      <option value="">Recommended</option>
+      <option value="-rating">Rating: high to low</option>
+      <option value="rating">Rating: low to high</option>
+      <option value="price">Price: low to high</option>
+      <option value="-price">Price: high to low</option>
+      <option value="name">Name: A → Z</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="page-size">Per page</label>
+    <select id="page-size">
+      <option value="9">9</option>
+      <option value="12" selected>12</option>
+      <option value="24">24</option>
+    </select>
+  </div>
+
+  <button type="button" class="btn btn-ghost" id="clear-filters">Clear filters</button>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<main class="wrap" id="results-region">
+  <div class="results-head">
+    <h2 id="results-heading">Loading stays…</h2>
+    <p id="active-filters" class="active-filters" aria-live="polite"></p>
+  </div>
+
+  <div id="status-banner" class="status-banner" hidden></div>
+
+  <div id="hotel-grid" class="hotel-grid" aria-live="polite">
+    <!-- skeletons / cards injected by JS -->
+  </div>
+
+  <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Built on the <a href="https://demohotelsapi.pythonanywhere.com/" target="_blank" rel="noopener">Hotel Search API</a> playground by Aarav Harithas.</p>
+    <p class="footer-note">Demo project — prices and availability are illustrative.</p>
+  </div>
+</footer>
+
+<!-- ============ HOTEL DETAIL MODAL ============ -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div id="modal-body"><!-- injected --></div>
+  </div>
+</div>
+
+<script src="js/api.js" type="module"></script>
+<script src="js/app.js" type="module"></script>
+</body>
+</html>
